@@ -26,3 +26,14 @@ def basic_clean(df: pd.DataFrame) -> pd.DataFrame:
 
     df.drop_duplicates()
     return df
+
+def drop_unnecessary_columns(df: pd.DataFrame, drop_cols=None) -> pd.DataFrame:
+    df = df.copy()
+    
+    if drop_cols is not None:
+        cols = drop_cols
+    else:
+        cols = DROP_COLUMNS
+    
+    cols_present = [c for c in cols if c in df.columns]
+    return df.drop(columns=cols_present)
