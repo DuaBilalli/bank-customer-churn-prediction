@@ -34,3 +34,21 @@ def get_feature_lists(df: pd.DataFrame):
         categorical_features.remove(target)
 
     return numeric_features, categorical_features
+
+def build_preprocessor(numeric_features, categorical_features) -> ColumnTransformer:
+    numeric_transformer = Pipeline(
+        steps=[("scaler", StandardScaler())]
+        )
+    categorical_transformer = Pipeline(
+        steps=[("onehot", OneHotEncoder(handle_unknown="ignore", drop="if_binary"))]
+        )
+
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ("num", numeric_transformer, numeric_features),
+            ("cat", categorical_transformer, categorical_features)
+        ]
+    )
+
+    return preprocessor
+    
