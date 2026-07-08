@@ -48,6 +48,39 @@ def encode_categorical_features(df: pd.DataFrame, categorical_columns=None) -> p
         cat_cols = CATEGORICAL_COLUMNS
     
     cat_cols_present = [c for c in cat_cols if c in df.columns]
-    df = pd.get_dummies(df, columns=cat_cols_present, drop_first=FALSE)
+    df = pd.get_dummies(df, columns=cat_cols_present, drop_first=False)
 
     return df
+
+def train_test_split_data(df: pd.DataFrame, test_size: float = 0.2, seed: int = 42):
+    X = df.drop(columns=[TARGET])
+    y = df[TARGET]
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=test_size, random_state=seed, stratify=y
+    )
+
+    return X_train, X_test, y_train, y_test
+ 
+ 
+def prepare_data(raw_path: str, test_size: float = 0.2, seed: int = 42,encode: bool = True):
+    df = load_raw_data(raw_path)
+    df = basic_clean(df)
+    df = drop_unnecessary_columns(df)
+
+    if encode:
+        df = encode_categorical_features(df)
+    X_train, X_test, y_train, y_test = train_test_split_data(
+        df, target=TARGET, test_size=test_size, seed=seed
+    )
+
+    return X_train, X_test, y_train, y_test
+
+if __name__ == "__main__":
+    X_train, X_test, y_train, y_test = prepare_data("data/raw/Customer-Churn-Records.csv")
+    print("Train shape:", X_train.shape)
+    print("Test shape:", X_test.shape)
+    print("Columns after encoding:", list(X_train.columns))
+    print("Churn rate (train):", y_train.mean().round(4))
+    print("Churn rate (test):", y_test.mean().round(4))
+ 
