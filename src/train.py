@@ -39,3 +39,36 @@ def get_models():
         "random_forest": RandomForestClassifier(n_estimators=150, random_state=42, n_jobs=1),
         "xgboost": xgb.XGBClassifier(random_state=42, eval_metric="logloss", n_jobs=1)
     }
+
+
+def get_params(model_name):
+    params = {
+        "logistic_regression": {
+            "classifier__C": uniform(0.01, 10),
+            "classifier__solver": ["lbfgs"]
+        },
+        "decision_tree": {
+            "classifier__max_depth": randint(3, 20),
+            "classifier__min_samples_split": randint(2, 20),
+            "classifier__min_samples_leaf": randint(1, 10),
+            "classifier__criterion": ["gini", "entropy"]
+        },
+        "random_forest": {
+            "classifier__n_estimators": randint(80, 250),
+            "classifier__max_depth": randint(4, 16),
+            "classifier__min_samples_split": randint(2, 20),
+            "classifier__min_samples_leaf": randint(1, 10),
+            "classifier__max_features": ["sqrt", "log2"]
+        },
+        "xgboost": {
+            "classifier__n_estimators": randint(80, 250),
+            "classifier__max_depth": randint(3, 8),
+            "classifier__learning_rate": uniform(0.03, 0.27),
+            "classifier__subsample": uniform(0.6, 0.4),
+            "classifier__colsample_bytree": uniform(0.6, 0.4),
+            "classifier__min_child_weight": randint(1, 10)
+        }
+    }
+
+    return params[model_name]
+
