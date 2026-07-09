@@ -106,3 +106,15 @@ def best_model(model_name, preprocessor, X_train, y_train):
     
     return search.best_estimator_, search.best_score_, search.best_params_
  
+def evaluate_model(pipeline, X_test, y_test):
+    y_probability = pipeline.predict_proba(X_test)[:, 1]
+    y_prediction = (y_probability >= 0.5).astype(int)
+ 
+    scores = {
+        "roc_auc": roc_auc_score(y_test, y_probability),
+        "f1": f1_score(y_test, y_prediction),
+        "precision": precision_score(y_test, y_prediction),
+        "recall": recall_score(y_test, y_prediction),
+        "accuracy": accuracy_score(y_test, y_prediction),
+    }
+    return scores, y_prediction, y_probability
