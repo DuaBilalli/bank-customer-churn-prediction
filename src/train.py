@@ -72,3 +72,37 @@ def get_params(model_name):
 
     return params[model_name]
 
+def evaluate_models(models, preprocessor, X_train, y_train, cv_folds=5):
+    cv = StratifiedKFold(n_splits=cv_folds, shuffle=True, random_state=42)
+    scores = {}
+
+    for name, estimator in models.items():
+        pipe = build_model_pipeline(estimator, preprocessor, use_smote=True)
+        cv_scores = cross_val_score(pipe, X_train, y_train, cv=cv, scoring="roc_auc", n_jobs=1)
+        scores[name] = cv_scores.mean()
+        print(f"[{name}] CV ROC-AUC: {cv_scores.mean():.4f}")
+
+    return scores
+
+def best_model(model_name, preprocessor, X_train, y_train):
+    model = get_models()[model_name]
+    params = get_params(model_name)
+ 
+    pipeline = build_model_pipeline(model, preprocessor)
+
+    search = RandomizedSearchCV(
+        estimator=pipeline,
+        param_distributions=params,
+        n_iter=15,
+        cv=5,
+        scoring="roc_auc",
+        random_state=42,
+        n_jobs=1
+    )
+
+    search.fit(X_train, y_train)
+    print(f"\n{model_name} best CV ROC-AUC pas tuning: {search.best_score_:.4f}")
+    print(f"{model_name} best params: {search.best_params_}")
+    
+    return search.best_estimator_, search.best_score_, search.best_params_
+ 
