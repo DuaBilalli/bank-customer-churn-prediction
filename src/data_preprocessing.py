@@ -52,9 +52,9 @@ def encode_categorical_features(df: pd.DataFrame, categorical_columns=None) -> p
 
     return df
 
-def train_test_split_data(df: pd.DataFrame, test_size: float = 0.2, seed: int = 42):
-    X = df.drop(columns=[TARGET])
-    y = df[TARGET]
+def train_test_split_data(df: pd.DataFrame, target: str = TARGET, test_size: float = 0.2, seed: int = 42):
+    X = df.drop(columns=[target])
+    y = df[target]
 
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=test_size, random_state=seed, stratify=y
