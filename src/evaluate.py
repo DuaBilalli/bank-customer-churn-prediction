@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.metrics import (
     classification_report, confusion_matrix, roc_curve, auc,
-    precision_recall_curve
+    precision_recall_curve, precision_score, recall_score, f1_score
 )
 
 def load_test_data():
@@ -57,3 +57,25 @@ def plot_curves(y_test, y_proba, save_path):
     plt.tight_layout()
     plt.savefig(save_path)
     plt.close()
+
+def threshold_analysis(y_test, y_prob):
+    thresholds = np.arange(0.1,1.0, 0.1)
+    results = []
+
+    for threshold in thresholds:
+        y_pred = (y_prob>= threshold).astype(int)
+
+        results.append({
+            "threshold": threshold,
+            "precision": precision_score(y_test, y_pred, zero_division=0),
+            "recall": recall_score(y_test, y_pred, zero_division=0),
+            "f1": f1_score(y_test, y_pred, zero_division=0)
+        })
+    
+    return pd.DataFrame(results)
+
+def main():
+    None
+
+if __name__ == "__main__":
+    main()
