@@ -75,7 +75,35 @@ def threshold_analysis(y_test, y_prob):
     return pd.DataFrame(results)
 
 def main():
-    None
+    os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    os.makedirs("reports/images", exist_ok=True)
+
+    model = joblib.load("models/best_model.pkl")
+    X_test, y_test = load_test_data()
+
+    y_pred = model.predict(X_test)
+    y_proba = model.predict_proba(X_test)[:, 1]
+
+    print("\nClassification Report")
+    print(classification_report(y_test, y_pred, target_names=["Stays", "Churns"]))
+
+    plot_confusion_matrix(y_test, y_pred, "reports/images/confusion_matrix.png")
+
+    plot_curves(y_test, y_proba, "reports/images/roc_pr_curves.png")
+
+    results = threshold_analysis(y_test, y_proba)
+
+    print("\nThreshold Analysis")
+    print(results)
+
+    results.to_csv("reports/threshold_analysis.csv",index=False)
+
+    best = results.loc[results["f1"].idxmax()]
+
+    print("\nBest Threshold")
+    print(best)
+
+    print("\nEvaluation completed!")
 
 if __name__ == "__main__":
     main()
