@@ -95,9 +95,66 @@ Almost every customer who filed a complaint churned, and almost every customer w
 
 ## Project Structure
 
+```
+bank-customer-churn-prediction/
+├── data/
+│   ├── raw/ 
+│   └── processed/   
+├── notebooks/
+│   ├── eda.ipynb
+│   ├── feature_engineering.ipynb 
+│   └── interpretability_shap.ipynb 
+├── src/
+│   ├── data_preprocessing.py 
+│   ├── feature_engineering.py
+│   ├── train.py
+│   ├── evaluate.py 
+│   └── predict.py 
+├── models/
+│   └── best_model.pkl  
+├── reports/
+│   ├── images/           
+│   ├── model_comparison.csv
+│   └── threshold_analysis.csv
+├── requirements.txt
+├── requirements-notebook.txt
+└── README.md
+```
+
+## Installation
+
+```
+git clone https://github.com/DuaBilalli/bank-customer-churn-prediction
+cd bank-customer-churn-prediction
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Usage
+
+**1. Train the model**
+
+``` 
+python src/train.py
+```
+
+**2. Evaluate the model**
+
+``` 
+python src/evaluate.py
+```
+
+**3. Predict on new customers**
+
+``` 
+python src/predict.py --input path/to/new_customers.csv
+```
+
 ## Results
 
 Random Forest and XGBoost outperform Logistic Regression and Decision Tree. 
+
 Final tuned model (Random Forest) on the test set, at the default 0.5 threshold:
 
 | Metric               | Value |
