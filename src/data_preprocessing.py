@@ -4,7 +4,7 @@ from sklearn.model_selection import train_test_split
 
 TARGET = "Exited"
 LEAKY_COLUMN = "Complain" #99.5% correlation with target
-DROP_COLUMNS = ["RowNumber", "CustomerId", "Surname"]
+DROP_COLUMNS = ["RowNumber", "CustomerId", "Surname", LEAKY_COLUMN]
 CATEGORICAL_COLUMNS = ["Geography", "Gender", "Card Type"]
 
 def load_raw_data(path: str) -> pd.DataFrame:
@@ -25,7 +25,7 @@ def basic_clean(df: pd.DataFrame) -> pd.DataFrame:
         if df[c].isna().any():
             df[c] = df[c].fillna(df[c].mode()[0])
 
-    df.drop_duplicates()
+    df = df.drop_duplicates()
     return df
 
 def drop_unnecessary_columns(df: pd.DataFrame, drop_cols=None) -> pd.DataFrame:
