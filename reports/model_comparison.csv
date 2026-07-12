@@ -1,5 +1,5 @@
 model,cv_roc_auc_default,Tuned
-random_forest,0.8464974333291598,True
-xgboost,0.8385337712243934,False
-logistic_regression,0.8014282824975201,False
-decision_tree,0.6825923857036915,False
+random_forest,0.8436914312681184,True
+xgboost,0.8355659677745567,False
+logistic_regression,0.8014383950843197,False
+decision_tree,0.6862598838497173,False

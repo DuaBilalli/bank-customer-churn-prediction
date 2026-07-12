@@ -20,7 +20,7 @@ def basic_clean(df: pd.DataFrame) -> pd.DataFrame:
         if df[c].isna().any():
             df[c] = df[c].fillna(df[c].median())
     
-    cat_cols = df.select_dtypes(include=["object"]).columns
+    cat_cols = df.select_dtypes(include=["object", "string"]).columns
     for c in cat_cols:
         if df[c].isna().any():
             df[c] = df[c].fillna(df[c].mode()[0])
@@ -63,7 +63,7 @@ def train_test_split_data(df: pd.DataFrame, target: str = TARGET, test_size: flo
     return X_train, X_test, y_train, y_test
  
  
-def prepare_data(raw_path: str, test_size: float = 0.2, seed: int = 42,encode: bool = True):
+def prepare_data(raw_path: str, test_size: float = 0.2, seed: int = 42, encode: bool = False):
     df = load_raw_data(raw_path)
     df = basic_clean(df)
     df = drop_unnecessary_columns(df)
@@ -80,7 +80,7 @@ if __name__ == "__main__":
     X_train, X_test, y_train, y_test = prepare_data("data/raw/Customer-Churn-Records.csv")
     print("Train shape:", X_train.shape)
     print("Test shape:", X_test.shape)
-    print("Columns after encoding:", list(X_train.columns))
+    print("Columns after preprocessing:", list(X_train.columns))
     print("Churn rate (train):", y_train.mean().round(4))
     print("Churn rate (test):", y_test.mean().round(4))
  

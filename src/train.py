@@ -124,7 +124,7 @@ def main():
  
     print("1. Data preprocessing)")
     X_train, X_test, y_train, y_test = prepare_data(
-        "data/raw/Customer-Churn-Records.csv", encode=True, seed=42
+        "data/raw/Customer-Churn-Records.csv", seed=42
     )
  
     X_train = add_engineered_features(X_train)

@@ -1,11 +1,7 @@
-matplotlib==3.11.0
 numpy==2.4.6
 pandas==3.0.3
-pillow==12.3.0
 scikit-learn==1.9.0
 scipy==1.18.0
-seaborn==0.13.2
 joblib==1.5.3
 imbalanced-learn
 xgboost==3.3.0
-shap==0.52.0

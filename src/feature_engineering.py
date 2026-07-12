@@ -26,7 +26,7 @@ def add_engineered_features(df: pd.DataFrame) ->pd.DataFrame:
 def get_feature_lists(df: pd.DataFrame):
     target = "Exited"
     numeric_features = df.select_dtypes(include=[np.number, "bool"]).columns.tolist()
-    categorical_features = df.select_dtypes(include=["object"]).columns.tolist()
+    categorical_features = df.select_dtypes(include=["object", "string"]).columns.tolist()
 
     if target in numeric_features:
         numeric_features.remove(target)
