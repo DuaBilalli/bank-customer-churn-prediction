@@ -27,6 +27,13 @@ def predict_churn(model_path: str, input_csv: str) -> pd.DataFrame:
     surnames = raw_df["Surname"] if "Surname" in raw_df.columns else None
 
     X_new = prepare_new_data(raw_df)
+    expected_columns = model.named_steps["preprocessor"].feature_names_in_
+
+    for column in expected_columns:
+        if column not in X_new.columns:
+            X_new[column] = 0
+
+    X_new = X_new[expected_columns]
     probas = model.predict_proba(X_new)[:, 1]
     preds = (probas >= threshold).astype(int)
 
