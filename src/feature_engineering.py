@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 
@@ -37,10 +38,16 @@ def get_feature_lists(df: pd.DataFrame):
 
 def build_preprocessor(numeric_features, categorical_features) -> ColumnTransformer:
     numeric_transformer = Pipeline(
-        steps=[("scaler", StandardScaler())]
+        steps=[
+            ("imputer", SimpleImputer(strategy="median")),
+            ("scaler", StandardScaler())
+        ]
         )
     categorical_transformer = Pipeline(
-        steps=[("onehot", OneHotEncoder(handle_unknown="ignore", drop="if_binary"))]
+        steps=[
+            ("imputer", SimpleImputer(strategy="most_frequent")),
+            ("onehot", OneHotEncoder(handle_unknown="ignore", drop="if_binary"))
+        ]
         )
 
     preprocessor = ColumnTransformer(
