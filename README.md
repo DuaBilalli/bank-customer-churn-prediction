@@ -1,5 +1,7 @@
 # Bank Customer Churn Prediction
 
+> ✨ **New:** this project now has a web app and a live demo. See [churn-predictor-app](https://github.com/DuaBilalli/churn-predictor-app).
+
 A machine learning pipeline that predicts whether a bank customer will churn (leave the bank), built with Python.
 
 ## Project Overview
